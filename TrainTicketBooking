@@ -1,0 +1,281 @@
+// Train ticket booking system
+import java.util.*;
+class TrainTicket
+{
+    static Scanner sc = new Scanner(System.in);
+
+    String name,journeyDate, travelClass, destinationD, sourceS; 
+    int age, trainNumber, no_ofPassengers,i,choice,trainI;
+    double ticketFare, totalAmmount,totalAmmountW;
+
+    String[] trainName, source, destination;
+    int[][] distance;
+    int[] trainNo; // number
+    String[] arrival,departure; // arrival timings
+    double[] sleeper; // sleeper class costs
+    double[] ac3, ac1, ac2; // ac class costs
+
+    TrainTicket()
+    {
+        trainName = new String[]{"Coromandel Express", "Vande Bharath Express", "Reality", "DelToMum Super Fast Express", "Malabar Express"}; // ...
+        trainNo = new int[]{123321, 456654, 789987, 110100, 112233}; // ...
+        departure = new String[]{"7:00pm", "8:00am", "9:15am", "10:30pm", "6:45am"};
+        arrival = new String[]{"5:00am", "6:00pm", "7:30pm", "2:40pm", "12:00am"};
+        source = new String[]{"Chennai", "Mumbai", "Delhi", "Delhi", "Mumbai"};
+        destination = new String[]{"Kolkata", "Chennai", "Vizag", "Mumbai", "Delhi"};
+        sleeper = new double[]{720.0,5400.0,4210.0,1000.0,890.0};
+        ac3 = new double[]{1200.0,6000.0,4500.0,1260.0,1000.0};
+        ac2 = new double[]{1600.0,6500.0,5000.0,1500.0,1400.0};
+        ac1 = new double[]{3000.0,7000.0,5500.0,2000.0,1800.0};
+        age = 0;
+        trainNumber = 0;
+        no_ofPassengers = 0;
+        ticketFare = 0.0;
+        totalAmmount = 0.0;
+        name = "";
+        journeyDate = "";
+        travelClass = "";
+        destinationD = "";
+        sourceS = "";
+        i = 0;
+        choice =0;
+        trainI = -1;
+        totalAmmountW = 0.0;
+    }
+
+    TrainTicket(String name, int age, int trainNumber,String journeyDate, String travelClass, int no_ofPassengers)
+    {
+        this.name = name;
+        this.age = age;
+        this.trainNumber = trainNumber;
+        this.journeyDate = journeyDate;
+        this.travelClass = travelClass;
+        this.no_ofPassengers = no_ofPassengers;
+    }
+
+
+    void display()
+    {
+        System.out.println("\n========= all trains available =========="); // trains available
+        for(int i = 0; i <= 4; i++)
+        {
+            System.out.printf("\nTrain Name: %s, Train Number: %s, Source Station: %s, Destination: %s, Arrival: %s, Departure: %s\n----------",trainName[i],trainNo[i],source[i],destination[i],arrival[i],departure[i]);
+        }
+    }
+
+    int searchTrain(int number)
+    {
+        for(i = 0; i<=4; i++)
+        {
+            if(trainNo[i] == number)
+            {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    void selectClass()
+    {
+        System.out.println("===== Available classes =====");
+        System.out.println("1) Sleeper");
+        System.out.println("2) AC 3");
+        System.out.println("3) AC 2");
+        System.out.println("4) AC 1");
+        System.out.print("Enter which would you like to choose: ");
+        while(choice <0 && choice >5)
+        {
+            choice = sc.nextInt();
+            if(choice > 0 && choice <5)
+                continue;
+            if(choice <0 || choice >4)
+                System.out.print("\nplease enter the correct number(whichever is asked) to proceed: ");
+        }
+        System.out.println("----------");
+
+        if(choice == 1)
+        {
+            travelClass = "Sleeper";
+        }
+        if(choice == 2)
+        {
+            travelClass = "AC3";
+        }
+        if(choice == 3)
+        {
+            travelClass = "AC2";
+        }
+        if(choice == 3)
+        {
+            travelClass = "AC1";
+        }
+    }
+
+    void calculateFare()
+    {
+        if(trainI < 0)
+            trainI = searchTrain(trainNumber);
+        if(trainI < 0)
+            return;
+
+        if(travelClass.equals("Sleeper"))
+            ticketFare = sleeper[trainI];
+        else if(travelClass.equals("AC3"))
+            ticketFare = ac3[trainI];
+        else if(travelClass.equals("AC2"))
+            ticketFare = ac2[trainI];
+        else if(travelClass.equals("AC1"))
+            ticketFare = ac1[trainI];
+
+        totalAmmountW = ticketFare*no_ofPassengers;
+    }
+
+    void displayTicket()
+    {
+        if(trainI < 0)
+            trainI = searchTrain(trainNumber);
+        if(trainI < 0)
+            return;
+
+        totalAmmount = totalAmmountW*5/100 + totalAmmountW;
+        System.out.println("\n========== Reservation Details ==========");
+        System.out.println("\nName: " + name);
+        System.out.println("Age: " + age);
+        System.out.println("No. of passengers: " + no_ofPassengers);
+        System.out.println("Train Number: " + trainNumber);
+        System.out.println("Train: " + trainName[trainI]);
+        System.out.println("Source Station: " + source[trainI]);
+        System.out.println("Destination: " + destination[trainI]);
+        System.out.println("journey date: " + journeyDate);
+        System.out.println("Arrival: " + arrival[trainI]);
+        System.out.println("departure: " + departure[trainI]);
+        System.out.println("GST: 5%");
+        System.out.println("GST: " + totalAmmountW*5/100);
+        System.out.println("Total Ammount: " + totalAmmount + "\n----------");
+    }
+
+    public static void main(String args[])
+    {
+        TrainTicket ttk = new TrainTicket();
+        int menuC = 0;
+        while(menuC != 3)
+        {
+            System.out.println("\n========== Online Railway Ticket Booking System ==========");
+            System.out.println("1) Book Train Tickets, \n2) View Train List, \n3) Exit");
+            menuC = TrainTicket.sc.nextInt();
+            TrainTicket.sc.nextLine();
+
+            if (menuC == 1)
+            {
+                boolean reM = ttk.bookTickets();
+                if (!reM)
+                    return;
+            }
+            if (menuC == 2)
+                ttk.display();
+            if (menuC == 3)
+            {
+                System.out.println("Thank You, Hava a nice day!");
+                break;
+            }
+            else
+                System.out.println("Please select 1,2 or 3");
+        }
+    }
+
+    public boolean bookTickets()
+    {
+        TrainTicket[] booking = new TrainTicket[100];
+        int bC = 0;
+        String more;
+        do
+        {
+            System.out.print("Passenger name: ");
+            String name = TrainTicket.sc.nextLine().toUpperCase();
+            System.out.print("\nAge: ");
+            int age = sc.nextInt();
+            sc.nextLine();
+            System.out.print("\nEnter Journey Date");
+            String journeyDate = sc.nextLine();
+            System.out.print("\nEnter Train Number: ");
+            int trainNumber = sc.nextInt();
+            searchTrain(trainNumber);
+            int index = searchTrain(trainNumber);
+            while(index == -1)
+            {
+                System.out.println("\nTrain Number not found, Please try again, ");
+                System.out.println("Enter a valid Train Number: ");
+                trainNumber = sc.nextInt();
+                index = searchTrain(trainNumber);
+            }
+            System.out.println("===== Train Details =====");
+            System.out.printf("\nTrain Name: %s, Train Number: %s, Source Station: %s, Destination: %s, Arrival: %s, Departure: %s \n----------",trainName[index],trainNo[index],source[index],destination[index],arrival[index],departure[index]);
+
+            System.out.print("\nEnter Number of passengers: ");
+            no_ofPassengers = sc.nextInt();
+            while(no_ofPassengers < 1)
+            {
+                System.out.println("Enter atleast 1 passenger");
+                no_ofPassengers = sc.nextInt();
+            }
+
+            System.out.println("\nWould you like to Book more tickets? y/n");
+            more = sc.next().toLowerCase().trim();
+            while(!more.equals("y") && !more.equals("n"))
+            {
+                System.out.println("Please Enter a valid option");
+                more = sc.next().toLowerCase().trim();
+            }
+        }
+        while(more.equals("y"));
+
+        String finalChoice;
+        System.out.print("Enter Y to return to the Main Menu or N to generate the final bill: ");
+        finalChoice = sc.nextLine().trim().toUpperCase();
+        while (!finalChoice.equals("Y") && !finalChoice.equals("N"))
+        {
+            System.out.print("Please enter Y or N: ");
+            finalChoice = sc.nextLine().trim().toUpperCase();
+        }
+
+        if (finalChoice.equals("Y"))
+            return true;
+
+        double tBG = 0;
+        double totalGst = 0;
+        System.out.println("\n========== Reservation Bill ==========");
+        for (int i = 0; i < bC; i++)
+        {
+            TrainTicket ticket = booking[i];
+            double gst = ticket.totalAmmount * 5 / 100;
+            tBG += ticket.totalAmmount;
+            totalGst += gst;
+            System.out.println("\nPassenger Name: " + ticket.name);
+            System.out.println("Age: " + ticket.age);
+            System.out.println("Train Name: " + ticket.trainName[ticket.trainI]);
+            System.out.println("Train Number: " + ticket.trainNumber);
+            System.out.println("Source: " + ticket.source[ticket.trainI]);
+            System.out.println("Destination: " + ticket.destination[ticket.trainI]);
+            System.out.println("Journey Date: " + ticket.journeyDate);
+            System.out.println("Departure: " + ticket.departure[ticket.trainI]);
+            System.out.println("Arrival: " + ticket.arrival[ticket.trainI]);
+            System.out.println("Travel Class: " + ticket.travelClass);
+            System.out.println("Number of Passengers: " + ticket.no_ofPassengers);
+            System.out.printf("Ticket Fare: Rs. %.2f\n", ticket.ticketFare);
+            System.out.printf("Total Ticket Amount: Rs. %.2f\n", ticket.totalAmmount);
+        }
+        System.out.printf("\nTotal Ticket Amount: Rs. %.2f\n", tBG);
+        System.out.printf("GST @ 5%%: Rs. %.2f\n", totalGst);
+        System.out.printf("Final Amount Payable: Rs. %.2f\n", tBG + totalGst);
+        System.out.println("Thank you. Have a nice day!");
+        return false;
+    }
+}
+
+class Main
+{
+    public static void main(String[] args)
+    {
+        TrainTicket.main(args);
+    }
+}
